@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  # 1. Backend Principal (Laravel)
+  laravel_api:
+    build:
+      context: ./backend-laravel
+      dockerfile: Dockerfile
+    container_name: laravel_api
+    ports:
+      - "8000:80" # Mi PC (8000) -> Contenedor (80)
+    volumes:
+      - ./backend-laravel:/app
+    environment:
+      - DB_CONNECTION=pgsql
+      - DB_HOST=postgres_db # Se comunica internamente usando el nombre del servicio
+      - DB_PORT=5432
+      - DB_DATABASE=inventory_db
+      - DB_USERNAME=sail
+      - DB_PASSWORD=password
+    networks:
+      - scanner_network
+    depends_on:
+      - postgres_db
+
+  # 2. Base de Datos (PostgreSQL)
+  postgres_db:
+    image: postgres:15-alpine
+    container_name: postgres_db
+    ports:
+      - "5432:5432" # Expuesto para que usar DBeaver/DataGrip desde Windows
+    environment:
+      POSTGRES_DB: inventory_db
+      POSTGRES_USER: sail
+      POSTGRES_PASSWORD: password
+    volumes:
+      - pgsql_data:/var/lib/postgresql/data
+    networks:
+      - scanner_network
+
+  # 3. Microservicio de IA (FastAPI + YOLOv8)
+  ai_engine:
+    build:
+      context: ./microservice-ai
+      dockerfile: Dockerfile
+    container_name: ai_engine
+    ports:
+      - "8001:8000" # Mi PC (8001) -> Contenedor (8000)
+    volumes:
+      - ./microservice-ai:/app
+    networks:
+      - scanner_network
+
+networks:
+  scanner_network:
+    driver: bridge
+
+volumes:
+  pgsql_data:
+    driver: local
