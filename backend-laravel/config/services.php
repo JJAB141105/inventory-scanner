@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'ai_engine' => [
+        'url' => env('AI_ENGINE_URL', 'http://ai_engine:8001'),
+        'token' => env('AI_ENGINE_TOKEN', 'scanner-dev-token-2026'),
+    ],
+
 ];
