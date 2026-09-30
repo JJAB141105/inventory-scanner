@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('priorities', function (Blueprint $table) {
             $table->id();
-            $table->string('type');
+            $table->string('type');     // 'baja', 'normal', 'alta', 'urgente'
             $table->text('description')->nullable();
             $table->timestamps();
         });

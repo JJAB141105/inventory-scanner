@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('states', function (Blueprint $table) {
             $table->id();
-            $table->string('status')->unique();
+            $table->string('status');     // 'pendiente', 'en_proceso', 'completada', 'cancelada'
             $table->text('description')->nullable();
             $table->timestamps();
         });

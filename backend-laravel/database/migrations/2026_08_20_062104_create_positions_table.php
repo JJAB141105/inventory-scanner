@@ -13,12 +13,12 @@ return new class extends Migration
     {
         Schema::create('positions', function (Blueprint $table) {
             $table->id();
-            $table->string('code')->unique();
+            $table->string('code')->unique(); // '00', '01', ..., '99'
             $table->foreignId('shelf_id')->constrained('shelves')->cascadeOnDelete();
-            $table->integer('level_number');
+            $table->integer('level_number');  // 1, 2, ...
             $table->decimal('height_cm', 6, 2);
             $table->decimal('width_cm', 6, 2);
-            $table->string('bar_code')->nullable();
+            $table->string('bar_code')->nullable();  // ej: P01-AAA-1-00  // representa el pasillo, estante, nivel y posicion
             $table->boolean('is_picking_zone')->default(false);
             $table->integer('max_capacity');
             $table->timestamps();

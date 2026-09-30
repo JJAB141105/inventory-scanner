@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('aisles', function (Blueprint $table) {
             $table->id();
-            $table->string('code')->unique();
+            $table->string('code')->unique(); // P00, P01, ..., P99
             $table->string('name');
             $table->text('description')->nullable();
             $table->timestamps();

@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained('users');
             $table->foreignId('product_id')->constrained('products');
             $table->text('image_url');
-            $table->string('result');
+            $table->string('result'); // 'correcta', 'fuera_lugar'
             $table->foreignId('found_location_id')->constrained('positions'); // Ubicación donde se encontró el producto
             $table->foreignId('expected_location_id')->constrained('positions'); // Ubicación donde se esperaba encontrar el producto
             $table->decimal('confidence', 5, 2);

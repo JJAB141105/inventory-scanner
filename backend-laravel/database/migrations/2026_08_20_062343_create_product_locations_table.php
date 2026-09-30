@@ -16,8 +16,8 @@ return new class extends Migration
             $table->foreignId('product_id')->constrained('products')->cascadeOnDelete();
             $table->foreignId('position_id')->constrained('positions')->cascadeOnDelete();
             $table->integer('quantity')->default(0);
-            $table->integer('min_quantity')->default(0);
-            $table->boolean('is_primary')->default(false);
+            $table->integer('min_quantity')->default(0);        // stock minimo en esa posicion
+            $table->boolean('is_primary')->default(false);      // Ubicación principal
             $table->timestamps();
         });
     }

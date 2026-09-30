@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('movements', function (Blueprint $table) {
             $table->id();
-            $table->string('type');
+            $table->string('type'); //'pieza', 'metro', 'kilogramo', 'litro', 'caja'
             $table->text('description')->nullable();
             $table->timestamps();
         });

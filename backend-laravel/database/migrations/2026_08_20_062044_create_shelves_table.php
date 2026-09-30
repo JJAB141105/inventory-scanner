@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('shelves', function (Blueprint $table) {
             $table->id();
             $table->foreignId('aisle_id')->constrained('aisles')->cascadeOnDelete();
-            $table->string('code');
-            $table->integer('position_order');
+            $table->string('code')->unique();     // 'AAA', 'AAB', ... , 'ZZZ'
+            $table->integer('position_order')->unique();
             $table->integer('number_levels');
             $table->timestamps();
         });

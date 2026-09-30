@@ -12,11 +12,11 @@ class Position extends Model
     protected $fillable = [
         'code', // '00', '01', ..., '99'
         'shelf_id',
-        'level_number', //ej: 1, 2, ... Pero <= number_levels de la tabla shelf
+        'level_number',
         'height_cm',
         'width_cm',
         'bar_code', // ej: P01-AAA-1-00  // representa el pasillo, estante, nivel y posicion
-        'is_picking_zone', // default false
+        'is_picking_zone',
         'max_capacity',
     ];
 
