@@ -10,7 +10,7 @@ class Role extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name', // CHECK (role IN ('administrador', 'auditor', 'bodeguero'))
+        'name', // CHECK (role IN ('admin', 'auditor', 'bodeguero'))
         'description',
     ];
 

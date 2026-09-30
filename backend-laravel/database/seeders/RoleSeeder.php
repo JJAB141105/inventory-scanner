@@ -18,5 +18,10 @@ class RoleSeeder extends Seeder
             ['name' => 'bodeguero'],
             ['description' => 'Usuario de bodega para escaneo y picking']
         );
+
+        Role::firstOrCreate(
+            ['name'=> 'auditor'],
+            ['description' => 'Supervisor encargado de realizar revisiones de la bodega']
+        );
     }
 }
