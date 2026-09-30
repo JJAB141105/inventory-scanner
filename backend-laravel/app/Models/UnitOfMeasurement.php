@@ -10,7 +10,7 @@ class UnitOfMeasurement extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name',
+        'name',  // CHECK (unit_measure IN ('pieza', 'metro', 'kilogramo', 'caja'))
         'description',
     ];
 

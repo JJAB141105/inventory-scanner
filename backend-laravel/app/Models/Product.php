@@ -10,7 +10,7 @@ class Product extends Model
     use HasFactory;
 
     protected $fillable = [
-        'sku',
+        'sku',                  // Codigo interno
         'name',
         'description',
         'subcategory_id',
@@ -18,7 +18,7 @@ class Product extends Model
         'sale_price',
         'min_stock',
         'codigo_ia',
-        'is_active',
+        'is_active',            // default true
         'image_url',
     ];
 
@@ -59,5 +59,10 @@ class Product extends Model
     public function inventoryMovements()
     {
         return $this->hasMany(InventoryMovement::class);
+    }
+
+    public function audits()
+    {
+        return $this->hasMany(Audit::class);
     }
 }

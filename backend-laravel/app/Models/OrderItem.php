@@ -14,7 +14,7 @@ class OrderItem extends Model
         'product_id',
         'quantity_requested',
         'quantity_picked',
-        'position_id',
+        'position_id',      // desde donde se recogio
         'picked_at',
     ];
 

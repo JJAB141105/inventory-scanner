@@ -11,7 +11,7 @@ class Subcategory extends Model
 
     protected $fillable = [
         'category_id',
-        'name',
+        'name', // 'Bronce', 'PVC', 'Acero', etc
         'description',
     ];
 
