@@ -30,7 +30,7 @@ class ScanHistoryController extends Controller
                 $file->getMimeType()
             );
 
-            $product = Product::where('codigo_ia', $result['codigo_ia'])->first();
+            $product = Product::with(['subcategory', 'unitOfMeasurement', 'productLocations'])->where('codigo_ia', $result['codigo_ia'])->first();
 
             $scanHistory = ScanHistory::create([
                 'user_id' => $request->user()?->id,
@@ -52,6 +52,13 @@ class ScanHistoryController extends Controller
                         'id' => $product->id,
                         'sku' => $product->sku,
                         'name' => $product->name,
+                        'subcategory' => $product->subcategory->name,
+                        'unitOfMeasurement' => $product->unitOfMeasurement->name,
+                        'productLocations' => [
+                            $product->productLocations
+                        ],
+                        'sale_price' => $product->sale_price,
+                        'is_active' => $product->is_active ? 'activo' : 'inactivo'
                     ] : null,
                 ],
             ]);
@@ -86,7 +93,7 @@ class ScanHistoryController extends Controller
         }
 
         if ($request->has('to_date')) {
-            $query->where('scanned_at', '<=', $request->to_date);
+            $query->where('scanned_at', '<=', $request->to_date ?? now());
         }
 
         $perPage = min($request->get('per_page', 15), 100);
