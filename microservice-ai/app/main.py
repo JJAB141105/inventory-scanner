@@ -16,7 +16,7 @@ from ultralytics import YOLO
 logger = logging.getLogger("ai_engine")
 
 MODEL_PATH = "/app/models/best.pt"
-FALLBACK_MODEL = "yolov11n.pt"
+FALLBACK_MODEL = "yolo11n.pt"
 ALLOWED_CONTENT_TYPES: frozenset[str] = frozenset({
     "image/jpeg",
     "image/png",
@@ -51,7 +51,7 @@ def _load_model() -> YOLO:
 
 app = FastAPI(
     title="Motor de Vision Artificial - Escaner de Inventario",
-    description="Microservicio de inferencia con YOLOv11 para reconocimiento de piezas.",
+    description="Microservicio de inferencia con YOLO11 para reconocimiento de piezas.",
     version="1.0.0",
     lifespan=lifespan,
 )
